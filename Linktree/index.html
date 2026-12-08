@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thomz (@thomz.wav)</title>
+  <meta name="description" content="DJ from Lyon. Mes derniers sets, mon Instagram et l'asso 07BPM.">
+  <style>
+    @font-face {
+      font-family: "62dragz";
+      src: url("fonts/62DRAGZ.otf") format("opentype");
+      font-display: swap;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: #111;
+      color: #fff;
+      font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    }
+
+    /* Photo de fond, fixe, floutée et assombrie pour garder le texte lisible */
+    body::before, body::after { content: ""; position: fixed; inset: 0; z-index: -1; }
+    body::before {
+      background: url("img/bg.jpg") center 30% / cover no-repeat;
+      filter: blur(var(--blur, 6px));
+      transform: scale(1.08); /* cache les bords flous */
+    }
+    body::after { background: rgba(0, 0, 0, var(--shade, .45)); }
+    a { color: inherit; text-decoration: none; }
+    main { max-width: 520px; margin: 0 auto; padding: 48px 16px 40px; }
+
+    /* En-tête */
+    .head { text-align: center; margin-bottom: 24px; }
+    .head img { width: 88px; height: 88px; border-radius: 50%; object-fit: cover; }
+    .head h1 { margin-top: 12px; font-size: 1.4rem; font-weight: 700; }
+    .head p { margin-top: 4px; font-size: .9rem; opacity: .9; }
+    .head .head__desc { max-width: 400px; margin: 14px auto 0; line-height: 1.45; opacity: 1; }
+    .head__btn { display: inline-block; margin-top: 14px; padding: 8px 18px; border-radius: 99px; background: #fff; color: #222; font-size: .85rem; font-weight: 600; transition: transform .15s; }
+    .head__btn:hover { transform: scale(1.04); }
+
+    h2 { margin: 28px 0 10px; text-align: center; font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+
+    /* Boutons */
+    .card {
+      display: flex; align-items: center; gap: 12px;
+      margin-bottom: 10px; padding: 8px 14px 8px 8px;
+      background: #fff; color: #222;
+      border-radius: 14px;
+      transition: transform .15s;
+    }
+    .card:hover { transform: scale(1.02); }
+    .card__img { width: 44px; height: 44px; flex: none; border-radius: 8px; object-fit: cover; background: #e4e4e4; }
+    .card__img--round { border-radius: 50%; }
+    .card__text { flex: 1; min-width: 0; }
+    .card__title { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: .95rem; font-weight: 600; line-height: 1.25; }
+    .card__sub { display: block; margin-top: 1px; font-size: .78rem; color: #777; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .card__icon { width: 20px; height: 20px; flex: none; color: #999; }
+
+    .more { display: block; margin-top: 2px; text-align: center; font-size: .8rem; text-decoration: underline; opacity: .9; }
+
+    /* 07BPM */
+    .logo { margin: 36px 0 14px; font-family: "62dragz", Impact, sans-serif; font-weight: normal; font-size: 34px; line-height: 1; letter-spacing: 0; text-transform: none; white-space: nowrap; }
+    .text { margin-bottom: 12px; text-align: center; font-size: .9rem; line-height: 1.45; }
+    .photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; }
+    .photos img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; display: block; }
+
+    /* Les copains : grille de comptes Insta */
+    .copains { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .copain {
+      display: flex; flex-direction: column; align-items: center; min-width: 0;
+      padding: 12px 6px 10px; background: #fff; color: #222; border-radius: 14px; text-align: center;
+      transition: transform .15s;
+    }
+    .copain:hover { transform: scale(1.03); }
+    .copain img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; }
+    .copain strong { margin-top: 8px; font-size: .82rem; line-height: 1.2; }
+    .copain span { max-width: 100%; margin-top: 2px; font-size: .7rem; color: #777; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* Gigs : carrousel de vignettes verticales */
+    .gigs {
+      display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory;
+      margin: 0 -16px; padding: 0 16px 4px; scroll-padding: 0 16px; scrollbar-width: none;
+    }
+    .gigs::-webkit-scrollbar { display: none; }
+    /* À la souris (ordinateur) : vignettes plus petites et barre de défilement visible */
+    @media (hover: hover) and (pointer: fine) {
+      .gigs { scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, .5) transparent; padding-bottom: 10px; }
+      .gigs::-webkit-scrollbar { display: block; height: 6px; }
+      .gigs::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, .5); border-radius: 3px; }
+      .gigs .gig { width: 31%; }
+    }
+    .gig {
+      position: relative; flex: none; width: 42%; aspect-ratio: 9 / 16;
+      border: 0; padding: 0; border-radius: 14px; overflow: hidden; scroll-snap-align: start;
+      background: #222; color: #fff; font: inherit; text-align: left; cursor: pointer;
+    }
+    .gig img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .3s; }
+    .gig:hover img { transform: scale(1.04); }
+    .gig::after { content: ""; position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, rgba(0, 0, 0, .85)); }
+    .gig__date { position: absolute; top: 8px; left: 8px; z-index: 1; padding: 3px 8px; border-radius: 99px; background: #fff; color: #222; font-size: .7rem; font-weight: 700; }
+    .gig__play { position: absolute; top: 50%; left: 50%; translate: -50% -50%; z-index: 1; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: rgba(255, 255, 255, .9); color: #222; }
+    .gig__play svg { width: 18px; height: 18px; margin-left: 3px; color: #222; }
+    .gig__info { position: absolute; left: 10px; right: 10px; bottom: 10px; z-index: 1; }
+    .gig__lieu { display: block; font-size: .9rem; font-weight: 700; line-height: 1.2; }
+    .gig__meta { display: block; margin-top: 2px; font-size: .72rem; opacity: .85; }
+
+    /* Lecteur plein écran */
+    .viewer { position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; padding: 16px; background: rgba(0, 0, 0, .97); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+    .viewer[hidden] { display: none; }
+    .viewer button { border: 0; background: none; color: #fff; font: inherit; cursor: pointer; }
+    .viewer__close { position: absolute; top: 6px; right: 12px; font-size: 38px; line-height: 1; }
+    .viewer__media video, .viewer__media img { display: block; max-width: 100%; max-height: calc(100vh - 130px); max-height: calc(100svh - 130px); margin: 0 auto; border-radius: 14px; background: #000; }
+    .viewer__bar { display: flex; align-items: center; gap: 12px; max-width: 420px; margin: 14px auto 0; }
+    .viewer .viewer__nav { flex: none; width: 44px; height: 44px; border-radius: 50%; background: rgba(255, 255, 255, .12); font-size: 26px; line-height: 1; }
+    .viewer__text { flex: 1; text-align: center; }
+    .viewer__text strong { display: block; font-size: 1rem; }
+    .viewer__text span { font-size: .8rem; opacity: .8; }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="head">
+      <img src="img/insta-thomz.jpg" alt="Thomz">
+      <h1>Thomz</h1>
+      <p>DJ et producteur basé à Lyon · Housy, trancy, bouncy 🕺🏼</p>
+      <p class="head__desc">Je mixe principalement de la hard house, mais navigue autour de la bounce, trance et hard trance. J'aime faire de longs sets pour vraiment faire voyager les gens. Pour un booking, contactez-moi en DM sur Instagram.</p>
+      <a class="head__btn" href="https://ig.me/m/thomz.wav" target="_blank" rel="noopener">Booking</a>
+    </header>
+
+    <!-- Instagram (infos en dur) -->
+    <a class="card" href="https://www.instagram.com/thomz.wav/" target="_blank" rel="noopener">
+      <img class="card__img card__img--round" src="img/insta-thomz.jpg" alt="">
+      <span class="card__text">
+        <span class="card__title">Thomz</span>
+        <span class="card__sub">@thomz.wav · 645 followers</span>
+      </span>
+      <svg class="card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+    </a>
+
+    <h2>Derniers sets</h2>
+    <div id="sets"></div>
+    <a class="more" href="https://soundcloud.com/laffayclochette" target="_blank" rel="noopener">Tous mes sets sur SoundCloud</a>
+
+    <h2>Gigs</h2>
+    <div class="gigs" id="gigs"></div>
+
+    <h2 class="logo" aria-label="07BPM">{07BPM)</h2>
+    <p class="text">Collectif techno monté entre potes, basé entre l'Ardèche et Lyon : des open airs à participation libre et des soirées club pour faire la fête à fond !</p>
+    <div class="photos">
+      <img src="img/07bpm-1.jpg" alt="Le DJ booth 07BPM à l'open air">
+      <img src="img/07bpm-2.jpg" alt="Le public qui danse à l'open air">
+      <img src="img/07bpm-3.jpg" alt="Soirée 07BPM au Macbar à Lyon">
+    </div>
+    <a class="card" href="https://www.instagram.com/07bpm_/" target="_blank" rel="noopener">
+      <img class="card__img card__img--round" src="img/insta-07bpm.jpg" alt="">
+      <span class="card__text">
+        <span class="card__title">07BPM</span>
+        <span class="card__sub">@07bpm_ · 520 followers</span>
+      </span>
+      <svg class="card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+    </a>
+
+    <!-- Les copains (infos en dur) -->
+    <h2>Les copains</h2>
+    <div class="copains">
+      <a class="copain" href="https://www.instagram.com/enzo.bnz_/" target="_blank" rel="noopener">
+        <img src="img/copains/enzo.jpg" alt="">
+        <strong>Enzo</strong>
+        <span>@enzo.bnz_</span>
+      </a>
+      <a class="copain" href="https://www.instagram.com/eliott_blley/" target="_blank" rel="noopener">
+        <img src="img/copains/eliott.jpg" alt="">
+        <strong>Eliott</strong>
+        <span>@eliott_blley</span>
+      </a>
+      <a class="copain" href="https://www.instagram.com/versus.recordings/" target="_blank" rel="noopener">
+        <img src="img/copains/versus.jpg" alt="">
+        <strong>Versus Recordings</strong>
+        <span>@versus.recordings</span>
+      </a>
+      <a class="copain" href="https://www.instagram.com/oracle.lyon/" target="_blank" rel="noopener">
+        <img src="img/copains/oracle.jpg" alt="">
+        <strong>Oracle</strong>
+        <span>@oracle.lyon</span>
+      </a>
+      <a class="copain" href="https://www.instagram.com/groove.your.ass/" target="_blank" rel="noopener">
+        <img src="img/copains/groove-your-ass.jpg" alt="">
+        <strong>Groove Your Ass</strong>
+        <span>@groove.your.ass</span>
+      </a>
+      <a class="copain" href="https://www.instagram.com/flashbackspin/" target="_blank" rel="noopener">
+        <img src="img/copains/flashbackspin.jpg" alt="">
+        <strong>Flash Backspin</strong>
+        <span>@flashbackspin</span>
+      </a>
+    </div>
+  </main>
+
+  <!-- Lecteur des gigs -->
+  <div class="viewer" id="viewer" hidden>
+    <button class="viewer__close" aria-label="Fermer">×</button>
+    <div>
+      <div class="viewer__media"></div>
+      <div class="viewer__bar">
+        <button class="viewer__nav" data-step="-1" aria-label="Gig précédent">‹</button>
+        <div class="viewer__text"><strong></strong><span></span></div>
+        <button class="viewer__nav" data-step="1" aria-label="Gig suivant">›</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Tes sets : colle juste le lien SoundCloud, la cover, le titre et les BPM sont récupérés automatiquement.
+    const SETS = [
+      "https://soundcloud.com/laffayclochette/sam-alfred-energy",
+      "https://soundcloud.com/laffayclochette/100-hard-house",
+      "https://soundcloud.com/laffayclochette/maison-dure",
+    ];
+
+    const PLAY = '<svg class="card__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+    const list = document.getElementById("sets");
+
+    SETS.forEach(async (url) => {
+      // Carte affichée tout de suite (titre tiré du lien), complétée dès que SoundCloud répond
+      const slug = url.split("/").pop().replace(/-/g, " ");
+      const card = document.createElement("a");
+      card.className = "card";
+      card.href = url;
+      card.target = "_blank";
+      card.rel = "noopener";
+      card.innerHTML = `<img class="card__img" alt=""><span class="card__text"><span class="card__title"></span><span class="card__sub">SoundCloud</span></span>${PLAY}`;
+      card.querySelector(".card__title").textContent = slug.charAt(0).toUpperCase() + slug.slice(1);
+      list.append(card);
+
+      try {
+        const res = await fetch(`https://soundcloud.com/oembed?format=json&url=${encodeURIComponent(url)}`);
+        const d = await res.json();
+        // "Maison dure - Hard house mix 29/06/26 by Thomz" → titre "Maison dure", sous-titre "29/06/26 · 143 BPM"
+        // La date est cherchée n'importe où dans le titre SoundCloud, les BPM dans la description
+        const full = d.title.replace(new RegExp(` by ${d.author_name}$`), "");
+        const date = full.match(/\d{1,2}\/\d{1,2}\/\d{2,4}/);
+        const name = full.split(" - ")[0].replace(date, "").trim() || full;
+        const bpm = (d.description || "").match(/(\d{2,3})\s*BPM/i);
+        card.querySelector(".card__img").src = d.thumbnail_url;
+        card.querySelector(".card__title").textContent = name;
+        card.querySelector(".card__sub").textContent = [date && date[0], bpm && `${bpm[1]} BPM`].filter(Boolean).join(" · ") || "SoundCloud";
+      } catch (e) {
+        // Pas de réseau ou SoundCloud indisponible : la carte garde son titre de secours
+      }
+    });
+
+    // Gigs, du plus récent au plus ancien. media : une vidéo .mp4 (avec poster = son image de couverture) ou une photo.
+    const GIGS = [
+      { lieu: "Melomane", ville: "Montpellier", collectif: "Groove your ass", date: "03/10/2026", media: "gigs/melomane.mp4", poster: "gigs/melomane.jpg" },
+      { lieu: "Macbar Bounceline", ville: "Lyon", collectif: "Oracle", date: "05/09/2026", media: "gigs/bounceline.jpg" },
+      { lieu: "Open air 07BPM", ville: "Vinzieux", collectif: "07BPM", date: "17/08/2026", media: "gigs/openair.mp4", poster: "gigs/openair.jpg" },
+      { lieu: "SoundSplash festival", ville: "Saint-Étienne", collectif: "Soundsplash", date: "24/04/2026", media: "gigs/soundsplash.mp4", poster: "gigs/soundsplash.jpg" },
+      { lieu: "Macbar XXL", ville: "Lyon", collectif: "Macbar", date: "26/03/2026", media: "gigs/macbar-xxl.mp4", poster: "gigs/macbar-xxl.jpg" },
+      { lieu: "Sound Factory", ville: "Lyon", collectif: "Bouncy blooming", date: "21/03/2026", media: "gigs/sound-factory.mp4", poster: "gigs/sound-factory.jpg" },
+      { lieu: "Macbar", ville: "Lyon", collectif: "Versus recording", date: "07/03/2026", media: "gigs/macbar-versus.mp4", poster: "gigs/macbar-versus.jpg" },
+    ];
+
+    const isVideo = (g) => g.media.endsWith(".mp4");
+    const gigsEl = document.getElementById("gigs");
+    const viewer = document.getElementById("viewer");
+    const viewerMedia = viewer.querySelector(".viewer__media");
+    let current = 0;
+
+    GIGS.forEach((g, i) => {
+      const tile = document.createElement("button");
+      tile.className = "gig";
+      tile.type = "button";
+      tile.setAttribute("aria-label", `${g.lieu}, ${g.ville}, ${g.date}`);
+      tile.innerHTML = `<img alt="" loading="lazy"><span class="gig__date"></span>${isVideo(g) ? `<span class="gig__play">${PLAY}</span>` : ""}<span class="gig__info"><span class="gig__lieu"></span><span class="gig__meta"></span></span>`;
+      tile.querySelector("img").src = g.poster || g.media;
+      tile.querySelector(".gig__date").textContent = g.date.slice(0, 6) + g.date.slice(-2); // 03/10/26
+      tile.querySelector(".gig__lieu").textContent = g.lieu;
+      tile.querySelector(".gig__meta").textContent = `${g.ville} · ${g.collectif}`;
+      tile.addEventListener("click", () => openGig(i));
+      gigsEl.append(tile);
+    });
+
+    function openGig(i) {
+      current = (i + GIGS.length) % GIGS.length;
+      const g = GIGS[current];
+      viewerMedia.innerHTML = "";
+      if (isVideo(g)) {
+        const video = Object.assign(document.createElement("video"), { src: g.media, poster: g.poster, controls: true, playsInline: true });
+        viewerMedia.append(video);
+        video.play().catch(() => {}); // lancée avec le son, puisque c'est un clic
+      } else {
+        viewerMedia.append(Object.assign(document.createElement("img"), { src: g.media, alt: g.lieu }));
+      }
+      viewer.querySelector(".viewer__text strong").textContent = g.lieu;
+      viewer.querySelector(".viewer__text span").textContent = `${g.ville} · ${g.collectif} · ${g.date}`;
+      viewer.hidden = false;
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeGig() {
+      viewerMedia.innerHTML = ""; // coupe la vidéo
+      viewer.hidden = true;
+      document.body.style.overflow = "";
+    }
+
+    viewer.querySelector(".viewer__close").addEventListener("click", closeGig);
+    viewer.addEventListener("click", (e) => { if (e.target === viewer) closeGig(); });
+    viewer.querySelectorAll(".viewer__nav").forEach((b) => b.addEventListener("click", () => openGig(current + Number(b.dataset.step))));
+    document.addEventListener("keydown", (e) => {
+      if (viewer.hidden) return;
+      if (e.key === "Escape") closeGig();
+      if (e.key === "ArrowLeft") openGig(current - 1);
+      if (e.key === "ArrowRight") openGig(current + 1);
+    });
+  </script>
+</body>
+</html>
