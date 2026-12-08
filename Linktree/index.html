@@ -37,15 +37,15 @@
     .head h1 { margin-top: 12px; font-size: 1.4rem; font-weight: 700; }
     .head p { margin-top: 4px; font-size: .9rem; opacity: .9; }
     .head .head__desc { max-width: 400px; margin: 14px auto 0; line-height: 1.45; opacity: 1; }
-    .head__btn { display: inline-block; margin-top: 14px; padding: 8px 18px; border-radius: 99px; background: #fff; color: #222; font-size: .85rem; font-weight: 600; transition: transform .15s; }
+    .head__btn { display: inline-block; margin-top: 14px; padding: 8px 18px; border-radius: 99px; font-size: .85rem; font-weight: 600; transition: transform .15s; }
     .head__btn:hover { transform: scale(1.04); }
 
     h2 { margin: 28px 0 10px; text-align: center; font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
 
-    /* Effet liquid glass (boutons Insta / SoundCloud et copains) :
+    /* Effet liquid glass (bouton Booking, boutons Insta / SoundCloud et copains) :
        verre translucide qui floute le fond, reflet en haut, liseré lumineux,
        et un halo de lumière qui suit le doigt ou la souris (--x / --y, voir le script) */
-    .card, .copain {
+    .head__btn, .card, .copain {
       position: relative; isolation: isolate; overflow: hidden;
       background: rgba(255, 255, 255, .12);
       -webkit-backdrop-filter: blur(18px) saturate(180%);
@@ -58,16 +58,16 @@
         0 8px 24px rgba(0, 0, 0, .28);
       color: #fff;
     }
-    .card::before, .copain::before {
+    .head__btn::before, .card::before, .copain::before {
       content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
       background: linear-gradient(135deg, rgba(255, 255, 255, .26), rgba(255, 255, 255, 0) 42%, rgba(255, 255, 255, 0) 70%, rgba(255, 255, 255, .1));
     }
-    .card::after, .copain::after {
+    .head__btn::after, .card::after, .copain::after {
       content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
       background: radial-gradient(140px circle at var(--x, 50%) var(--y, 0%), rgba(255, 255, 255, .22), transparent 70%);
       opacity: 0; transition: opacity .3s;
     }
-    .card:hover::after, .copain:hover::after, .card:active::after, .copain:active::after { opacity: 1; }
+    .head__btn:hover::after, .card:hover::after, .copain:hover::after, .head__btn:active::after, .card:active::after, .copain:active::after { opacity: 1; }
 
     /* Boutons */
     .card {
@@ -343,7 +343,7 @@
 
     // Liquid glass : le reflet suit le doigt ou la souris sur les boutons
     document.addEventListener("pointermove", (e) => {
-      const el = e.target.closest(".card, .copain");
+      const el = e.target.closest(".head__btn, .card, .copain");
       if (!el) return;
       const r = el.getBoundingClientRect();
       el.style.setProperty("--x", `${e.clientX - r.left}px`);
